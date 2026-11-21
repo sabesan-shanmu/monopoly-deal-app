@@ -18,6 +18,11 @@ const StyledBorder = styled.div`
     padding:5px;
     overflow-x: auto;
     grid-template-columns: ${(props) =>`repeat(${props.total},40px)`};
+    @media ${device.compact} {
+        min-height:150px;
+        max-width:none;
+        box-sizing:border-box;
+    }
 `;
 
 const RepositionedCard = styled.div`

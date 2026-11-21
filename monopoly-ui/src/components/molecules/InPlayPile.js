@@ -13,12 +13,19 @@ const StyledInPlayPile = styled.div`
     height:100%;
     justify-content: center;
     align-items: center;
+    @media ${device.compact} {
+        min-width:0;
+    }
 `;
 const StyledGrid = styled.div`
     display:grid;
     position:relative;
     grid-template-rows: ${(props) =>`repeat(${props.total},90px)`};
     grid-template-columns: ${(props) =>`repeat(${props.total},50px)`};
+    @media ${device.compact} {
+        grid-template-rows: ${(props) =>`repeat(${props.total},40px)`};
+        grid-template-columns: ${(props) =>`repeat(${props.total},24px)`};
+    }
 `;
 const StyledBorder = styled.div`
     border:2px solid white;
@@ -29,6 +36,15 @@ const StyledBorder = styled.div`
     padding: 5px;
     grid-template-columns:repeat(1,250px);
     grid-row-gap:120px;
+    @media ${device.compact} {
+        width:100%;
+        max-width:none;
+        box-sizing:border-box;
+        min-height:150px;
+        grid-template-columns:minmax(0,1fr);
+        grid-row-gap:80px;
+        overflow:hidden;
+    }
    
 `;
 

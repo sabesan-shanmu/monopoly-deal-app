@@ -25,6 +25,9 @@ const StyledGameEntryColHeader = styled.div`
     word-break: break-word;
     position: sticky;
     top: 0;
+    @media ${device.compact} {
+        font-size:1.05em;
+    }
 `;
 
 
@@ -35,6 +38,9 @@ const StyledGameEntryCell = styled.div`
     padding: 4px;
     font-size:1.35em;
     word-break: break-word;
+    @media ${device.compact} {
+        font-size:1.05em;
+    }
 `;  
 const StyledGameSelectionCell = styled.div`
     border:1px solid black;

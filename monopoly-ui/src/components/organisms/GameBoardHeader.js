@@ -5,6 +5,7 @@ import {PlayerContext} from '../../context/PlayerContext'
 import {sessionsApi} from "../../api/sessionsApi"
 import {clearTokens} from "../../common/tokenStorage"
 import styled from 'styled-components'
+import {device} from '../../common/devices';
 import {useHistory} from 'react-router-dom'
 import {ResourceTypes} from '../../common/constants'
 import { MonopolyDealLabel } from '../atoms/MonopolyDealLabel'
@@ -37,6 +38,25 @@ const StyledGameHeader = styled.div`
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
+    @media ${device.compact} {
+        /* Sticky keeps it in the flow, so the board needs no top margin */
+        position:sticky;
+        width:auto;
+        box-sizing:border-box;
+        border-width:3px;
+        grid-template-columns: minmax(0,1fr) auto;
+        gap:4px;
+        padding:4px;
+        /* Your character already shows in your own board row; dropping it here keeps the
+           sticky header short enough to leave room for the board on a phone */
+        &>section{ display:none; }
+        &>div{ grid-row:1; grid-column:1; min-width:0; }
+        &>button{ grid-row:1; grid-column:2; align-self:start; font-size:1.1em; }
+    }
+    @media ${device.short} {
+        /* landscape phones: too little height for a pinned header and a pinned hand */
+        position:static;
+    }
 `
 
 export const GameBoardHeader = () =>{

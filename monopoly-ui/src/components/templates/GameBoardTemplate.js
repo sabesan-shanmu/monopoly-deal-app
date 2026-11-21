@@ -12,6 +12,13 @@ import { SelectionMoveCheckContextProvider } from '../../context/SelectionMoveCh
 import { PropertyMoveCheckContextProvider } from '../../context/PropertyMoveCheckContext'
 import { TradeTransactionContextProvider } from '../../context/TradeTransactionContext'
 import {CurrentPlayerCardsContextProvider} from '../../context/CurrentPlayerCardsOnHandContext'
+import styled from 'styled-components'
+
+// One grid item for the header and the board. On phones the header is sticky (in the flow), and as
+// separate items of the full-height app grid each would be stretched to half the screen.
+const StyledGameBoardLayout = styled.div`
+    min-width:0;
+`;
 
 
 
@@ -22,7 +29,7 @@ export const GameBoardTemplate = ()=> {
     return (
         <React.Fragment>
             {playerState.player && 
-                <React.Fragment>
+                <StyledGameBoardLayout>
                     <GameMoveContextProvider>
                         <PropertyMoveCheckContextProvider> 
                             <PreMoveCheckContextProvider> 
@@ -46,7 +53,7 @@ export const GameBoardTemplate = ()=> {
                             </PreMoveCheckContextProvider>
                         </PropertyMoveCheckContextProvider>
                     </GameMoveContextProvider>
-                </React.Fragment>
+                </StyledGameBoardLayout>
             }
         </React.Fragment>
     )

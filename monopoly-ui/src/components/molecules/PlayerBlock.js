@@ -1,6 +1,7 @@
 import React,{useContext,useState} from 'react'
 import { PlayerCharacter } from './PlayerCharacter'
 import styled from 'styled-components'
+import {device} from '../../common/devices';
 import { GameBlockTypeEnum } from '../../common/constants';
 import {GameMoveContext} from '../../context/GameMoveContext'
 import {PlayerContext} from '../../context/PlayerContext'
@@ -17,6 +18,21 @@ const StyledPlayerBlock = styled.div`
     margin:5px;
     border:5px solid black;
     color:white;
+    @media ${device.compact} {
+        min-width:0;
+        margin:3px;
+        padding:4px;
+        border-width:3px;
+        /* empty seats only exist to shape the desktop table */
+        ${(props)=>!props.blockType || props.blockType == GameBlockTypeEnum.HiddenBlock ? "display:none;" : ""}
+        /* draw and in-play piles share the first row; each player gets a full-width row */
+        ${(props)=>props.blockType == GameBlockTypeEnum.PlayerBlock ? "grid-column:1 / -1;" : "order:-1;"}
+    }
+    @media ${device.tablet} {
+        min-width:0;
+        ${(props)=>!props.blockType || props.blockType == GameBlockTypeEnum.HiddenBlock ? "display:none;" : ""}
+        ${(props)=>props.blockType == GameBlockTypeEnum.PlayerBlock ? "" : "order:-1;"}
+    }
 `;
 
 

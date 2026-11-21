@@ -1,6 +1,7 @@
 import React,{useContext} from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
+import {device} from '../../common/devices';
 import {GameContext} from '../../context/GameContext'
 import {ResourceTypes} from "../../common/constants"
 import {PlayerCharacter} from './PlayerCharacter'
@@ -25,6 +26,10 @@ const StyledPlayerEntryColHeader = styled.div`
     position: sticky;
     top: 0;
     z-index:1;
+    @media ${device.compact} {
+        /* vote options take their natural width; the player card gets the rest */
+        grid-template-columns: minmax(0,1fr) auto;
+    }
 `;
 
 

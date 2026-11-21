@@ -1,5 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
+import {device} from '../../common/devices';
 import cancelImg from '../../assets/img/cancel.png'
 import undecidedImg from '../../assets/img/undecided.png'
 import checkedImg from '../../assets/img/checked.png' 
@@ -43,6 +44,10 @@ const StyledContent = styled.fieldset`
     display:flex;
     flex-direction: ${({flexDirection}) => flexDirection};
     border:none;
+    @media ${device.compact} {
+        padding:0;
+        margin:0;
+    }
 `
 
 const StyledDiv = styled.div`
@@ -75,6 +80,13 @@ const StyledLabel = styled.label`
     display:flex;
     flex-direction:row;
     align-items:center;
+    @media ${device.compact} {
+        font-size:0.85em;
+        & img{
+            width:22px;
+            height:22px;
+        }
+    }
 `;
 
 

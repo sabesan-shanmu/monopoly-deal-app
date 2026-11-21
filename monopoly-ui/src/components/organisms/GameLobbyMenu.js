@@ -5,6 +5,7 @@ import {PlayerContext} from '../../context/PlayerContext'
 import {GameWaitingRoom} from '../molecules/GameWaitingRoom'
 import { PlayerVoteMenu} from '../molecules/PlayerVoteMenu'
 import styled from 'styled-components'
+import {device} from '../../common/devices';
 import {playersApi} from '../../api/playersApi'
 import {gamesApi} from '../../api/gamesApi'
 import { ResourceTypes } from '../../common/constants'
@@ -20,6 +21,9 @@ const GameLobbyMenuForm = styled.form`
     align-items:center;
     justify-content:center;
     margin-top:120px;
+    @media ${device.compact} {
+        margin-top:16px;
+    }
 `;
 
 

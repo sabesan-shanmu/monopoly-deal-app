@@ -2,6 +2,7 @@ import React,{useContext} from 'react'
 import { PlayerContext } from '../../context/PlayerContext';
 import { MonopolyCard } from '../atoms/MonopolyCard';
 import styled from 'styled-components';
+import {device} from '../../common/devices';
 
 import { CardTypeEnum,TransactionTrackerStatusEnum } from '../../common/constants';
 import { CurrentPlayerCardsContext } from '../../context/CurrentPlayerCardsOnHandContext';
@@ -19,6 +20,16 @@ const FooterCardsContainer = styled.div`
         margin:10px;
     }
     min-height:180px;
+    @media ${device.compact} {
+        min-height:140px;
+        max-width:100%;
+        &>img{
+            margin:4px;
+        }
+    }
+    @media ${device.short} {
+        min-height:100px;
+    }
 `;
 
 

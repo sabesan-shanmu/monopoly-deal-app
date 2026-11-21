@@ -22,6 +22,11 @@ const StyledMesssageField = styled.div`
     padding: 2px;
     text-align: center;
     background-color:${(props) => getBackgroundColour(props.gameStatus)};
+    @media ${device.compact} {
+        word-break:normal;
+        overflow-wrap:normal;
+        font-size:0.9em;
+    }
     
 `
 

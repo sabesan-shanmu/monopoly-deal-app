@@ -1,5 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
+import {device} from '../../common/devices';
 import modalBackgroundImg from "../../assets/img/backgrounds/modal-background.jpg";
 
 
@@ -17,5 +18,12 @@ export const InProgressBoardFooter = styled.footer`
     border-radius:10px;
     flex-direction:column;
     display: inline-grid;
+    @media ${device.compact} {
+        width:100%;
+        box-sizing:border-box;
+        border-width:3px;
+        border-radius:8px 8px 0 0;
+        padding:4px 4px env(safe-area-inset-bottom, 0px);
+    }
 `;
 

@@ -17,6 +17,9 @@ const StyledDrawCardsPile = styled.div`
     align-items: center;
     flex-direction:column;
     height:100%;
+    @media ${device.compact} {
+        min-width:0;
+    }
 `;
 
 const StyledBorder = styled.div`
@@ -27,6 +30,11 @@ const StyledBorder = styled.div`
     position:relative;
     min-height:240px;
     padding: 5px;
+    @media ${device.compact} {
+        width:100%;
+        box-sizing:border-box;
+        min-height:150px;
+    }
 `;
 
 

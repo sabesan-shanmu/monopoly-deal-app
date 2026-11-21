@@ -1,5 +1,6 @@
 .app-container{
     display:grid;
-    flex-direction: row;
-    height:100%;
+    /* minmax(0,1fr): the column may shrink below its content's natural width (the logo is wider than a phone) */
+    grid-template-columns: minmax(0, 1fr);
+    min-height:100%;
 }

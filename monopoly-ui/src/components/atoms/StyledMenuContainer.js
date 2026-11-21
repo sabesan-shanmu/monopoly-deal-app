@@ -19,6 +19,13 @@ export const StyledMenuContainer = styled.div`
     max-height:500px;
     justify-self:center;
     align-self: center;
+    box-sizing: border-box;
+    max-width: calc(100vw - 32px);
+    @media ${device.compact} {
+        max-height:none;
+        width: min(480px, calc(100vw - 32px));
+        margin: 16px 0;
+    }
 `;
 
 

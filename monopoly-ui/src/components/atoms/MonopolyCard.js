@@ -41,6 +41,13 @@ const StyledCard = styled.img`
     &:hover {
         border: 3px solid #5DE23C;
     }
+    @media ${device.compact} {
+        height:130px;
+        border-width:2px;
+    }
+    @media ${device.short} {
+        height:90px;
+    }
 `;
 
 
@@ -66,7 +73,8 @@ export const MonopolyCard = ({gameCard,onClick,cardType,isCardSelectable=false,l
                             isOpen={isPopoverOpen}
                             positions={['top']} 
                             padding={10} 
-                            reposition={false} 
+                            reposition={true}
+                            boundaryInset={8} 
                             onClickOutside={() => setIsPopoverOpen(false)} 
                             content={({ position, nudgedLeft, nudgedTop }) => {
                                 

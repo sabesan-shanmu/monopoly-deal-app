@@ -1,6 +1,7 @@
 import React,{useState} from 'react'
 import PropTypes from 'prop-types';
 import styled from 'styled-components'
+import {device} from '../../common/devices';
 import { Popover } from 'react-tiny-popover'
 import { CharacterImage } from '../atoms/CharacterImage';
 import {getBackgroundColour} from '../../common/ImageHelpers'
@@ -35,6 +36,13 @@ const StyledPlayerCharacter = styled.section`
     margin:3px;
     ${({isGameBoard})=>isGameBoard?'&:hover {border: 3px solid #5DE23C;}':''}
     cursor:${(props) =>!props.isGameBoard?'':props.isSelectable==true? 'pointer':'not-allowed' };
+    @media ${device.compact} {
+        grid-template-columns: auto minmax(0,1fr);
+        column-gap:6px;
+        padding-right:4px;
+        word-break:normal;
+        overflow-wrap:break-word;
+    }
 `;
 
 export const PlayerCharacter = ({playerId,playerName,imageId,numberOfCardsOnHand,playerGameOrder,isGameBoard=false,isSelectable=false,listOfPossibleMoves=[],...props}) => { 
@@ -47,7 +55,8 @@ export const PlayerCharacter = ({playerId,playerName,imageId,numberOfCardsOnHand
             isOpen={isPopoverOpen}
             positions={['top']} 
             padding={10} 
-            reposition={false} 
+            reposition={true}
+                            boundaryInset={8} 
             onClickOutside={() => setIsPopoverOpen(false)} 
             content={({ position, nudgedLeft, nudgedTop }) => {
                 

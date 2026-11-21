@@ -34,12 +34,12 @@ const StyledCharacterImage = styled.img`
         width:100px;
     }
     @media ${device.medium} { 
-        height:100px;
-        width:100px;
+        height:80px;
+        width:80px;
     }
     @media ${device.small} { 
-        height:100px;
-        width:100px;
+        height:64px;
+        width:64px;
     }
 `;
 

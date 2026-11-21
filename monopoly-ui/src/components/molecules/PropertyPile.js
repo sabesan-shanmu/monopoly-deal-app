@@ -29,6 +29,11 @@ const StyledBorder = styled.div`
     column-gap: 5px;
     //grid-template-columns: ${(props) =>`repeat(${props.total},130px)`};
     grid-template-columns: ${(props) =>`repeat(2,130px)`};
+    @media ${device.compact} {
+        min-height:150px;
+        max-width:none;
+        grid-template-columns:repeat(auto-fill,90px);
+    }
   
 `;
 
