@@ -8,6 +8,7 @@ import {getBackgroundColour} from '../../common/ImageHelpers'
 import { MonopolyCard } from '../atoms/MonopolyCard';
 import { CardTypeEnum } from '../../common/constants';
 import {SelectionMovePlayerPopoverContent} from '../atoms/SelectionMovePlayerPopoverContent';
+import {abovePopoverLocation} from '../../common/popoverPosition'
 
 const StyledCardCounter = styled.div`
     display:flex;
@@ -45,6 +46,9 @@ const StyledPlayerCharacter = styled.section`
     }
 `;
 
+// Stable reference: the popover library re-runs positioning whenever this function changes
+const popoverLocation = abovePopoverLocation(10);
+
 export const PlayerCharacter = ({playerId,playerName,imageId,numberOfCardsOnHand,playerGameOrder,isGameBoard=false,isSelectable=false,listOfPossibleMoves=[],...props}) => { 
 
     const [isPopoverOpen,setIsPopoverOpen] = useState(false);
@@ -55,8 +59,7 @@ export const PlayerCharacter = ({playerId,playerName,imageId,numberOfCardsOnHand
             isOpen={isPopoverOpen}
             positions={['top']} 
             padding={10} 
-            reposition={true}
-                            boundaryInset={8} 
+            contentLocation={popoverLocation}
             onClickOutside={() => setIsPopoverOpen(false)} 
             content={({ position, nudgedLeft, nudgedTop }) => {
                 

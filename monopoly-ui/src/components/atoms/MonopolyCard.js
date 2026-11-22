@@ -10,6 +10,7 @@ import {InPlayMoveCardPopoverContent} from '../atoms/InPlayMoveCardPopoverConten
 import { SelectionMoveCardPopoverContent } from './SelectionMoveCardPopoverContent';
 import { PropertyMoveCardPopoverContent } from './PropertyMoveCardPopoverContent';
 import { TradeTransactionCardPopoverContent } from './TradeTransactionCardPopoverContent';
+import {abovePopoverLocation} from '../../common/popoverPosition'
 
 
 
@@ -52,6 +53,9 @@ const StyledCard = styled.img`
 
 
 
+// Stable reference: the popover library re-runs positioning whenever this function changes
+const popoverLocation = abovePopoverLocation(10);
+
 export const MonopolyCard = ({gameCard,onClick,cardType,isCardSelectable=false,listOfPossibleMoves=[], popoverType=null,transactionTracker=null}) => {
     const [isLoaded, setIsLoaded] = useState(false);
     const [isPopoverOpen,setIsPopoverOpen] = useState(false);
@@ -73,8 +77,7 @@ export const MonopolyCard = ({gameCard,onClick,cardType,isCardSelectable=false,l
                             isOpen={isPopoverOpen}
                             positions={['top']} 
                             padding={10} 
-                            reposition={true}
-                            boundaryInset={8} 
+                            contentLocation={popoverLocation}
                             onClickOutside={() => setIsPopoverOpen(false)} 
                             content={({ position, nudgedLeft, nudgedTop }) => {
                                 
